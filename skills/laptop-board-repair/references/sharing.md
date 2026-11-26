@@ -33,8 +33,7 @@ Duplicate check first: `gh pr list --repo $UP --state all --search "<board numbe
 
 **Case → pull request** (work in a scratch/temp directory, never inside the user's project):
 ```bash
-UP=$(tr -d '
- ' < <skill-dir>/UPSTREAM)
+UP=$(tr -d '\r\n ' < <skill-dir>/UPSTREAM)
 cd <scratch> && gh repo fork "$UP" --clone --default-branch-only   # adds remote "upstream"
 cd laptop-board-repair-skill && git fetch upstream
 git switch -c case/<maker>-<board>-<yyyymmdd> upstream/main
