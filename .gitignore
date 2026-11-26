@@ -1,0 +1,18 @@
+# never commit board files or firmware
+*.bin
+*.rom
+*.cap
+*.fd
+*.cad
+*.CAD
+*.bdv
+*.brd
+*.fz
+*.tvw
+*.bvr
+*.pdf
+boards/
+__pycache__/
+*.pyc
+.venv/
+build/
