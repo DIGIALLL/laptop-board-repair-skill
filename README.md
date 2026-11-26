@@ -84,6 +84,8 @@ Prefer to do it yourself? Any of these work too:
 
 The only hard requirement for cases: **numbers with units** (point, side, value, power state) and a **confirmed result**. A guess without measurements is what forums already have plenty of.
 
+Just want to ask, discuss a board or share an idea? Use [Discussions](../../discussions).
+
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What we do NOT accept
