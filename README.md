@@ -25,6 +25,7 @@ skills/laptop-board-repair/
 ├── references/
 │   ├── brands.md               HP / Lenovo / Dell / Acer / MSI / ASUS / AMD quirks
 │   ├── bench.md                bench setup: PSU current log, scope screenshots, PC-connected instruments
+│   ├── sharing.md              how Claude sends your case/feedback to this repo (PR/issue via gh)
 │   └── cases/
 │       ├── INDEX.md            one line per board: board → models → cause → link
 │       ├── TEMPLATE.md         how to write a case
@@ -33,6 +34,7 @@ skills/laptop-board-repair/
     ├── boardview/              GenCAD (.cad) and Honhan (.bdv) parsers, board card generator
     ├── schnet/                 net → parts from a schematic PDF when there is no boardview
     ├── psu/                    bench supply current logger (CSV)
+    ├── share/                  scrub_check.py — finds serials, MACs, keys, paths before publishing
     └── p80sniff/               ESP32-C3 edge recorder + UART/SMBus decoders for EC debugging
 ```
 
@@ -65,7 +67,15 @@ Tools need Python 3.10+; `schnet` also needs `pip install pymupdf pillow`. Run t
 
 The skill is built from **~13 boards**, mostly Lenovo, plus a few HP, MSI, Acer and ASUS. That is enough to show the approach works and not enough to be good. We especially lack Dell, ASUS, Apple, USB-C PD charging, liquid damage and recent Intel/AMD platforms.
 
-**Any feedback helps, even one line:**
+### Sharing takes one sentence
+
+You don't need to write anything by hand. When the board is fixed (or you gave up on it), tell Claude:
+
+> **"Send the repair results to the repo"**, or just "share this case". Russian or Polish works too.
+
+Claude builds the case from the notes it kept during the repair and removes serials, MACs, Windows keys, paths, IPs and customer data. A check script runs over the text, then Claude shows you **the full text**. Only after your "yes" does it open a pull request from your GitHub account. The same works for feedback: *"send feedback about the skill: …"* or *"this rule was wrong, report it"*. You only need the [GitHub CLI](https://cli.github.com/), logged in once with `gh auth login`.
+
+Prefer to do it yourself? Any of these work too:
 
 - 🐞 **A rule was wrong or misled you** → [open an issue](../../issues/new?template=wrong-rule.md). This is the most valuable report.
 - 🔧 **You fixed a board** (with or without the skill) → [share a case](../../issues/new?template=new-case.md) or send a PR with a line in `INDEX.md`. Ten boards from ten people already make real statistics: "on this board, with this symptom, it was that FET in 7 of 10 cases".

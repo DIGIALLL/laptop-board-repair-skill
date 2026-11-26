@@ -1,0 +1,28 @@
+name: check contribution
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scrub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan changed files for personal data and forbidden files
+        run: |
+          git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" > changed.txt
+          cat changed.txt
+          # only content files; tool sources are reviewed by hand
+          grep -E '\.(md|txt|csv)$|\.(bin|rom|cap|fd|cad|bdv|brd|fz|tvw|bvr|pdf|zip|rar|7z)$' changed.txt > scan.txt || true
+          if [ -s scan.txt ]; then
+            xargs -d '\n' python -I skills/laptop-board-repair/tools/share/scrub_check.py < scan.txt
+          else
+            echo "nothing to scan"
+          fi

@@ -2,6 +2,8 @@
 
 Thank you! This skill only gets better with real repairs. Russian, English and Polish are all fine in issues.
 
+**Easiest way:** with the skill installed in Claude Code, say *"send the repair results to the repo"* (or *"send feedback about the skill"*). Claude prepares the case from its repair notes, cleans personal data, shows you the full text and opens the PR/issue after your "yes" (`references/sharing.md`). Everything below is for doing it by hand.
+
 ## 1. Report a wrong or misleading rule (most valuable)
 Open a **Wrong rule** issue: which rule (quote it), what happened on your board, what the right rule would be. One concrete board story is enough.
 

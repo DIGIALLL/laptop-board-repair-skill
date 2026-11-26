@@ -119,5 +119,8 @@ ALW rails enabled by EC on the button (absent in deep sleep — normal) → RSMR
 - If fTPM/NVRAM was reset — warn about BitLocker.
 - Update `NOTES.md` and add/update the board's line in `references/cases/INDEX.md`.
 
+## Sharing results
+When the user says "send the repair results to the repo" / "share this case" / "send feedback" / "this rule was wrong" (any language) — follow `references/sharing.md`: build the case from NOTES.md, clean personal data, run `tools/share/scrub_check.py`, **show the full text and wait for an explicit yes**, then open a PR (case) or issue (feedback) with `gh`. The user writes nothing by hand. At the end of a successful repair, offer this once.
+
 ## Notes per board
 `boards/<board>/NOTES.md`: board number and revision, models, symptom, measurements (point, side, value, units, date), what was replaced, result, open questions, from forums. This is the source for the INDEX line.
