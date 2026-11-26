@@ -54,7 +54,7 @@ Claude can only reason about what reaches it. "About 1 volt" or a blurry phone p
 
 **Claude Code** (personal, all projects):
 ```bash
-git clone https://github.com/<owner>/laptop-board-repair-skill
+git clone https://github.com/DIGIALLL/laptop-board-repair-skill
 cp -r laptop-board-repair-skill/skills/laptop-board-repair ~/.claude/skills/
 ```
 Or per project: copy it to `<project>/.claude/skills/`. Then start a repair with something like *"Y50-70, LA-B111P, no power, I have the boardview"*. Claude will load the skill.

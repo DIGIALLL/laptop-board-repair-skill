@@ -7,7 +7,7 @@ The technician should not have to write anything by hand. Claude builds the cont
 ## 0. Preconditions
 - `gh` (GitHub CLI) installed and logged in: `gh auth status`. If not logged in, ask the user to run `! gh auth login` themselves (never handle their credentials).
 - No `gh` or no GitHub account → do steps 1–3, save the result to `boards/<board>/share/` and give the user the link `https://github.com/<UPSTREAM>/issues/new?template=new-case.md` to paste it. Do not put the case text into the URL.
-- `UPSTREAM` still says `OWNER/...` → the skill was not configured; tell the user and stop.
+- `UPSTREAM` missing or empty → tell the user and stop.
 
 ## 1. Build the case (from what is already recorded)
 - Source: `boards/<board>/NOTES.md`, `CARD.md`, this conversation. **Do not invent anything** that is not recorded; missing fields stay empty or are asked for once.

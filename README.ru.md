@@ -34,7 +34,7 @@ Claude может рассуждать только о том, что до не�
 ## Установка
 
 ```bash
-git clone https://github.com/<owner>/laptop-board-repair-skill
+git clone https://github.com/DIGIALLL/laptop-board-repair-skill
 cp -r laptop-board-repair-skill/skills/laptop-board-repair ~/.claude/skills/
 ```
 Или в проект: `<проект>/.claude/skills/`. Дальше просто начните, например: *«Y50-70, LA-B111P, не включается, бордвью есть»*.
