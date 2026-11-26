@@ -95,6 +95,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Board repair involves 19–20 V at several amps, lithium batteries, hot air and lead. The skill gives procedures, not guarantees. You are responsible for your board, your equipment and yourself. Provided "as is" under the [MIT license](LICENSE).
 
+## Our other repair projects
+
+- [**xy-sk120-esp-control**](https://github.com/DIGIALLL/xy-sk120-esp-control) turns a cheap XY-SK120 module into a PC-controlled bench supply (ESP32-C3 + ESPHome). It has 19/20 V presets, auto-off on short, a live current chart, a CSV log per session and a battery charger. This is the supply we use for the current logs described above. `tools/psu/xy_esphome_log.py` reads its web server directly.
+- [**be2works-rp2040**](https://github.com/DIGIALLL/be2works-rp2040) is a ~$3 RP2040-Zero acting as a CP2112-compatible USB-SMBus bridge for laptop battery tools (Be2Works). It reads the gauge: capacity, cycles, cell voltages, status. Useful because a battery gauge can lie about wear, and you want the raw data before you trust the "battery health" number.
+- [**ptm7950-fact-check**](https://github.com/DIGIALLL/ptm7950-fact-check) shows where the datasheets, distributor documents and independent tests of the Honeywell PTM7950 phase-change pad disagree. Every number is linked to its source. Read it before you choose a thermal interface for reassembly.
+
 ## Related projects
 
 - [Wrench Board](https://github.com/Junkz3/wrench-board): a full diagnostic workbench with a Claude agent over schematic + boardview (source-available).

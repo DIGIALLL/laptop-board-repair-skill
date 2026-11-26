@@ -24,7 +24,7 @@ Heuristics were tuned on LCFC schematics. Other vendors may need colour constant
 ## psu/
 | Script | What it does |
 |---|---|
-| `xy_esphome_log.py <host> [seconds] [out.csv]` | Logs V/I/P of an XY-series bench supply running ESPHome (web_server SSE stream) to CSV. For Riden/Korad use their Modbus/serial libraries — PRs with loggers for other supplies welcome |
+| `xy_esphome_log.py <host> [seconds] [out.csv]` | Logs V/I/P of an XY-series bench supply running ESPHome (web_server SSE stream) to CSV. Entity names match the firmware from [xy-sk120-esp-control](https://github.com/DIGIALLL/xy-sk120-esp-control). For Riden/Korad use their Modbus/serial libraries — PRs with loggers for other supplies welcome |
 
 ## p80sniff/
 ESP32-C3 SuperMini as a 2-channel edge recorder (GPIO3/GPIO4, **3.3 V logic only**, common ground) for EC UART / power sequence / SMBus. Flash `p80sniff.ino` with Arduino IDE (ESP32 core). Open the COM port with `dtr=False, rts=False` or the board resets.
