@@ -13,7 +13,8 @@ Read once at the start of a repair. Keep everything about one board in `boards/<
 3. Find nets and parts with a script, not by eye (paths are relative to this skill folder): `python -I tools/boardview/gencad.py <file.cad> net|part|find|parts <name>` (GenCAD), `bdvq.py` (Honhan .bdv after `bdv2txt.py`), `tools/schnet/schnet.py` (schematic PDF only, no boardview). Escape `+` in net names: `'\+3VS'`.
 4. Board side: write TOP/BOTTOM exactly as the boardview names it, and always give the side next to a test point.
 5. **Never invent reference designators.** Every part (PR53, Y8, PQ12…) or net you name must first be found in the boardview/schematic. Not found → say so and give the closest matches. Never use a designator "from memory" of another board — designators differ between boards and even revisions.
-6. Keep an **"Open questions"** section in `NOTES.md`: things not yet checked or contradicting measurements. Close each with a date and a number.
+6. Ask for measurements **as files**: PSU current log (CSV), scope screenshots with scales/trigger/measurements visible and named by channel, logic analyzer captures. What to set up and how: `references/bench.md`.
+7. Keep an **"Open questions"** section in `NOTES.md`: things not yet checked or contradicting measurements. Close each with a date and a number.
 
 ## Solved cases on forums — before measuring (5–10 min)
 While the board is being disassembled: search by **board number** (LA-B111P, NM-A321, DA0…, 6050A…, MS-16P71) + symptom, in English and the local language.
@@ -35,7 +36,7 @@ The board may have been in someone else's repair — then the fault is often wha
 ## Order of work: cheap checks first (10–15 min)
 Do not start deep diagnostics until this list is done:
 1. **Original power adapter** (not a bench supply), no battery. LED, fan, sound.
-2. **Current on power button** (bench supply with current log — only for this step): 0 mA — button/EC/standby; ~10 mA and nothing more — CPU/APU does not start; short peak then drop — fails in S0; steady 0.3–0.8 A — running, look at video/memory.
+2. **Current on power button** (bench supply with current log — only for this step; `tools/psu/`, see `references/bench.md`): 0 mA — button/EC/standby; ~10 mA and nothing more — CPU/APU does not start; short peak then drop — fails in S0; steady 0.3–0.8 A — running, look at video/memory.
 3. **Shorts on main rails** with no power (input, B+, ALW, S0, VCORE/VSOC, VDDQ) — exact Ohms.
 4. **Memory:** none / another module / another slot.
 5. **CMOS/RTC reset.**

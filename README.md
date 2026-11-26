@@ -24,6 +24,7 @@ skills/laptop-board-repair/
 ├── SKILL.md                    rules and order of work (~1000 words, loaded once per repair)
 ├── references/
 │   ├── brands.md               HP / Lenovo / Dell / Acer / MSI / ASUS / AMD quirks
+│   ├── bench.md                bench setup: PSU current log, scope screenshots, PC-connected instruments
 │   └── cases/
 │       ├── INDEX.md            one line per board: board → models → cause → link
 │       ├── TEMPLATE.md         how to write a case
@@ -31,10 +32,21 @@ skills/laptop-board-repair/
 └── tools/
     ├── boardview/              GenCAD (.cad) and Honhan (.bdv) parsers, board card generator
     ├── schnet/                 net → parts from a schematic PDF when there is no boardview
+    ├── psu/                    bench supply current logger (CSV)
     └── p80sniff/               ESP32-C3 edge recorder + UART/SMBus decoders for EC debugging
 ```
 
 The skill stays small on purpose. Claude reads `SKILL.md` once and looks up **only the one line** for your board in `INDEX.md`, so a growing case base does not eat your context.
+
+## Bench tips: get measurements to Claude as files
+
+Claude can only reason about what reaches it. "About 1 volt" or a blurry phone photo of a scope loses most of the information. What helped us most, cheapest first (details in [`references/bench.md`](skills/laptop-board-repair/references/bench.md)):
+
+1. **Bench supply with a current log.** Log at 5–10 samples/s to CSV and press the power button. The current curve shows at which stage the board fails, and a 200 ms event that no display shows becomes visible. Riden, Korad and XY-series supplies all work. The power-on verdict still comes from the original adapter.
+2. **Scope screenshots instead of phone photos.** Save to USB and keep the scales, trigger and built-in measurements (frequency, Vmax/Vmin) on screen. Name files by channel (`CH1-SLP_S3_CH2-VCORE_2ms.png`) and use single-shot for power-on events.
+3. **Ideally, a scope connected to the PC** (SCPI over USB/LAN: Rigol, Siglent, Owon…). Then Claude sets the trigger, arms single shot and reads the waveform itself. MCP servers for SCPI instruments exist.
+4. **A cheap logic analyzer** (24 MHz 8-ch + sigrok). It captures the whole power-on sequence on 8 lines at once and decodes SPI (is the BIOS being read?), the EC UART log and SMBus.
+5. **Microscope photos and a thermal camera**: for rework traces, missing parts and short hunting.
 
 ## Install
 
