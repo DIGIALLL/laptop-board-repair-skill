@@ -29,6 +29,7 @@ The board may have been in someone else's repair — then the fault is often wha
 2. **Empty pads with solder bumps = a part was there and got blown off**, especially near places heated with hot air.
 3. **Check all crystals against the boardview:** `gencad.py <cad> parts "^Y[0-9]"` (also listed in CARD.md) → every Y* (32.768 kHz RTC, 24/25/27 MHz, GPU/LAN crystal) must be on the board. A missing RTC crystal looks exactly like a dead PCH.
 4. Record rework traces as a hint, but **do not conclude "the heated part is guilty"** without a measurement.
+5. **The symptom changed after OUR work** (soldered wires, clip, replaced part) → first look for what we damaged: inspect and ohm out every part within ~3 mm of where we soldered, and only then build a new fault theory. Acer S7-392 (12302-1): wires soldered to the SPI flash knocked off two 0201 series resistors; a month was spent suspecting the SoC.
 
 ## Board card — before the first measurement
 `python -I tools/boardview/board_card.py <file.cad> boards/<board>/CARD.md` — tables of test points by group (input/charger, always-on rails, S0 rails, power sequence, SPI flash, UART/P80) with convenient points and sides. Add by hand: flash marking and voltage, BIOS family, EC UART points. The technician fills the "Measured" column **with units**; take readings from CARD.md, not from chat.
@@ -80,13 +81,15 @@ Find **the first step that is not met** and dig only there. Confirm each step wi
 
 ### "SUS present, RSMRST# present, no SLP_S4#/S3#" — check order (Intel/AMD)
 1. **RTC crystal 32.768 kHz:** is the part there? sine ~30.5 µs on the output pin (RTCX2/X32KO) in standby, ×10 probe on the output, not the input.
-2. Does the chipset read the flash: CS#, trigger on falling edge. No reads → firmware is NOT the first suspect.
+2. Does the chipset read the flash: CS#, trigger on falling edge. No reads → firmware is NOT the first suspect. **CS# active ≠ the chipset gets data** — see "Firmware — when to suspect it".
 3. 24/48 MHz crystal inside the window + its DC bias, oscillator supply (VCCA_XTAL).
 4. All chipset supplies **after filters** (VCCPRIM_*, VCCA_*PLL*) and internal LDO caps (VCCDSW_1P05_CAP — on boards without Deep Sx it appears only with the SUS rail; 0 in standby is normal).
 5. Only then: PWRBTN# from EC to chipset, firmware (dump), BGA cracks, the chipset itself.
 
 ### Firmware — when to suspect it
 - Suspect BIOS/ME only if **the chipset reads the flash** (CS# active) but goes no further. No flash access at all → not firmware.
+- **Confirm "reads" by data, not by CS#:** the flash SO (MISO) line must toggle **on the chipset side** (after the series resistor) during CS# low. How much: an ME/BIOS load is long dense bursts; 1–2 short transactions of 3–6 µs per cycle = the chipset read a few bytes (descriptor signature) and gave up → broken data line / blank flash, not "ME is loading".
+- Intel: H_CPUPWRGD arrives, then a global reset ~10 ms later, PLTRST# stays 0, ~4 s loop → first check that flash data reaches the PCH (ME did not load), the SoC only after that.
 - Dump parsed and intact (descriptor, FPT, ME code matches a reference of the same version, UEFI volumes decompress) → leave firmware alone, look for hardware.
 - AMD dump: `python -I -m psptool -E dump.bin` — check that every PSP entry is `verified`, not only directories.
 
@@ -102,6 +105,8 @@ ALW rails enabled by EC on the button (absent in deep sleep — normal) → RSMR
 - Read **in a socket with the chip removed**; an in-circuit clip gave shifted bits. Need two identical dumps (sha256). **A dump contains the Windows key and serial numbers — never publish it.**
 - HP: the official image is a softpaq; run it and choose **Copy** → decrypted image. Move the HP data block (serial, "HP EEPROM DATA AREA") into the clean image; keep NVRAM clean. Verify by reading back.
 - After soldering the flash: check adjacent pins for bridges, pins ↔ pull-ups, and neighbouring parts. A D3↔VCC bridge under the flash breaks Quad reads.
+- **After soldering wires or using a clip on the flash — ohm out the SPI series resistors** (CS#, CLK, SI, SO, IO2, IO3; usually 15–33 Ω, 0201, 1–2 mm from the pins) from the flash pin to the chipset/EC side. An asymmetric pair (the IO3 resistor is there, the IO2 one is missing) → almost certainly knocked off. A programmer on the flash pins reads around these resistors — the dump is perfect while the chipset gets no data.
+- A solder bridge instead of a lost 0201 works, but then keep SPI at 20 MHz without Dual (FLCOMP in the descriptor) to avoid rare failures from ringing.
 - Tools: BIOSUtilities (Insyde iFdPacker/7z SFX), UEFITool, PSPTool (AMD), me_cleaner/MEAnalyzer (Intel ME).
 
 ## EC debugging

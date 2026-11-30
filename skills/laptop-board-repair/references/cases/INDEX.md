@@ -14,7 +14,7 @@ One line per board. Search by board number or model: `grep -i "LA-B111P\|Y50" IN
 | LCFC (FRU 5B20R19904) | Lenovo IdeaPad 330-15IKB | ✔ "no Radeon 530" → BIOS Graphic Device was UMA Only | — |
 | LCFC NM-A102 (VIVL0) | ThinkPad T440 | ○ no picture, no beep, fan spins: 1 flipped bit in RapidStartPei fixed — did not help; ○ second unit: no 5 V on USB (J33/J34, U53) | — |
 | LCFC NM-A251 (AIVL0) | ThinkPad T450 | ○ closed, sold for parts; schematic PDF only → `tools/schnet` | — |
-| Wistron Storm2 12302-1 | Acer Aspire S7-392 | ○ VR, S0, PG, EC, BIOS, ME ruled out; PCH drops ~10 ms after first SVID → SoC suspected (~70 %) | — |
+| Wistron Storm2 12302-1 | Acer Aspire S7-392 | ✔ global reset ~10 ms after H_CPUPWRGD, ~4 s loop, PLTRST# = 0 (SoC suspected for a month) → **SPI series resistors R2515 (flash SO → PCH) and R2513 (IO2) knocked off while soldering wires to the flash**; CS# was still toggling. Solder bridges → boots, picture; SPI left at 20 MHz. Earlier: corrupted DXE + hung EC → reflash | — |
 | Intel NUC7 | NUC7i3/i5 | ✔ 0.5 A, no USB/video/fan → corrupted ME region, ME transplanted from a donor NUC7 | — |
 
 ## How to add
