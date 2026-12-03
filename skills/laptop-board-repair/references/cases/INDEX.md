@@ -15,6 +15,7 @@ One line per board. Search by board number or model: `grep -i "LA-B111P\|Y50" IN
 | LCFC NM-A102 (VIVL0) | ThinkPad T440 | ○ no picture, no beep, fan spins: 1 flipped bit in RapidStartPei fixed — did not help; ○ second unit: no 5 V on USB (J33/J34, U53) | — |
 | LCFC NM-A251 (AIVL0) | ThinkPad T450 | ○ closed, sold for parts; schematic PDF only → `tools/schnet` | — |
 | Wistron Storm2 12302-1 | Acer Aspire S7-392 | ✔ global reset ~10 ms after H_CPUPWRGD, ~4 s loop, PLTRST# = 0 (SoC suspected for a month) → **SPI series resistors R2515 (flash SO → PCH) and R2513 (IO2) knocked off while soldering wires to the flash**; CS# was still toggling. Solder bridges → boots, picture; SPI left at 20 MHz. Earlier: corrupted DXE + hung EC → reflash | — |
+| Wistron Storm 12223-1 (48.4WE05.011) | Acer Aspire S7-391 | ✔ no reaction to power button, 23 mA standby, VREG3/EC alive → **PR4106 open + cracked solder joint on PR4108 (2.2 Ω bootstrap resistors of TPS51275 PU4103, TOP side)** → boots. Same fix confirmed twice on forums (elvikom t73967, vlab t=144158). Pitfall: silkscreen "PR4106" sits next to PC4126 — check the placement PDF before removing a part | — |
 | Intel NUC7 | NUC7i3/i5 | ✔ 0.5 A, no USB/video/fan → corrupted ME region, ME transplanted from a donor NUC7 | — |
 
 ## How to add
